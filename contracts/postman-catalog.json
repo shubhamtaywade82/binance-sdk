@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "sourceUrl": "https://github.com/binance/binance-api-postman",
   "officialDocsUrl": "https://developers.binance.com/en/docs/sdks-tools/postman/collections",
-  "pinnedSha": "8e32f5d68bf68cf3c890161c4aaee952cdbd6df8",
-  "pinnedAt": "2026-11-24",
-  "totalEndpoints": 717,
+  "pinnedSha": "1b0102e8abc11135fe97ea4170a6ee39d4d77b29",
+  "pinnedAt": "2026-11-30",
+  "totalEndpoints": 729,
   "totalCollections": 24,
   "endpoints": [
     {
@@ -3051,6 +3051,326 @@
       "sourceFolder": [
         "Trade"
       ],
+      "name": "Cancel All Algo Open Orders (TRADE)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "DELETE",
+      "path": "/dapi/v1/algoOpenOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > Cancel All Algo Open Orders (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Cancel Algo Order (TRADE)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "DELETE",
+      "path": "/dapi/v1/algoOrder",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoId",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "clientAlgoId",
+          "required": false,
+          "exampleValue": "6B2I9XVcJpCjqPAJ4YoFX7"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > Cancel Algo Order (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "New Algo Order (TRADE)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "POST",
+      "path": "/dapi/v1/algoOrder",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoType",
+          "required": true,
+          "defaultValue": "CONDITIONAL",
+          "exampleValue": "CONDITIONAL"
+        },
+        {
+          "name": "symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "side",
+          "required": true,
+          "defaultValue": "BUY",
+          "exampleValue": "BUY"
+        },
+        {
+          "name": "positionSide",
+          "description": "Default `BOTH` for One-way Mode ; `LONG` or `SHORT` for Hedge Mode. It must be sent in Hedge Mode.",
+          "required": false,
+          "exampleValue": "BOTH"
+        },
+        {
+          "name": "type",
+          "required": true,
+          "defaultValue": "LIMIT",
+          "exampleValue": "LIMIT"
+        },
+        {
+          "name": "timeInForce",
+          "required": false,
+          "exampleValue": "GTC"
+        },
+        {
+          "name": "quantity",
+          "description": "quantity measured by contract number, Cannot be sent with `closePosition`=`true`(Close-All)",
+          "required": false,
+          "exampleValue": "1.0"
+        },
+        {
+          "name": "price",
+          "required": false,
+          "exampleValue": "1.0"
+        },
+        {
+          "name": "triggerPrice",
+          "description": "Trigger price",
+          "required": false,
+          "exampleValue": "1.0"
+        },
+        {
+          "name": "workingType",
+          "required": false,
+          "exampleValue": "MARK_PRICE"
+        },
+        {
+          "name": "priceMatch",
+          "description": "only available for `LIMIT`/`STOP`/`TAKE_PROFIT` order; Can't be passed together with `price`",
+          "required": false,
+          "exampleValue": "OPPONENT"
+        },
+        {
+          "name": "closePosition",
+          "description": "Close-All，used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`.",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "priceProtect",
+          "description": "Used with `STOP_MARKET` or `TAKE_PROFIT_MARKET` order. when price reaches the triggerPrice ，the difference rate between \"MARK_PRICE\" and \"CONTRACT_PRICE\" cannot be larger than the Price Protection Threshold of the symbol.",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "reduceOnly",
+          "description": "Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true`",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "activatePrice",
+          "description": "Used with `TRAILING_STOP_MARKET` orders, default as the latest price(supporting different `workingType`)",
+          "required": false,
+          "exampleValue": "1.0"
+        },
+        {
+          "name": "callbackRate",
+          "description": "Used with `TRAILING_STOP_MARKET` orders",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "clientAlgoId",
+          "description": "A unique id among open orders. Automatically generated if not sent. Can only be string following the rule: `^[\\.A-Z\\:/a-z0-9_-]{1,36}$`",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "newOrderRespType",
+          "required": false,
+          "exampleValue": "ACK"
+        },
+        {
+          "name": "selfTradePreventionMode",
+          "description": "`EXPIRE_TAKER`: expire taker order when STP triggers / `EXPIRE_MAKER`: expire maker order when STP triggers/ `EXPIRE_BOTH`: expire both orders when STP triggers; default `NONE`",
+          "required": false,
+          "exampleValue": "NONE"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > New Algo Order (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Query Algo Order (USER_DATA)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "GET",
+      "path": "/dapi/v1/algoOrder",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoId",
+          "description": "Order ID",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "clientAlgoId",
+          "description": "Client order ID",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > Query Algo Order (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Query All Algo Orders (USER_DATA)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "GET",
+      "path": "/dapi/v1/allAlgoOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "symbol",
+          "description": "Symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "algoId",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "startTime",
+          "required": false,
+          "exampleValue": "1623319461670"
+        },
+        {
+          "name": "endTime",
+          "required": false,
+          "exampleValue": "1641782889000"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "exampleValue": "50"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > Query All Algo Orders (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
       "name": "Cancel All Open Orders (TRADE)",
       "product": "coinm",
       "hostKey": "dapiRoot",
@@ -3461,6 +3781,52 @@
       ],
       "bodyParams": [],
       "docRef": "Futures (COIN-M) REST API → Trade > Change Margin Type (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Current All Algo Open Orders (USER_DATA)",
+      "product": "coinm",
+      "hostKey": "dapiRoot",
+      "method": "GET",
+      "path": "/dapi/v1/openAlgoOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoType",
+          "required": false,
+          "exampleValue": "CONDITIONAL"
+        },
+        {
+          "name": "symbol",
+          "required": false,
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "algoId",
+          "required": false,
+          "exampleValue": "2148627"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Futures (COIN-M) REST API → Trade > Current All Algo Open Orders (USER_DATA)"
     },
     {
       "sourceCollection": "Binance Derivatives Trading COIN Futures API.json",
@@ -6541,6 +6907,379 @@
       ],
       "bodyParams": [],
       "docRef": "Portfolio Margin REST API → Trade > CM Position ADL Quantile Estimation (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Query Current CM Open Algo Order (USER_DATA)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/algoOrder",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoId",
+          "description": "Algo order ID",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "clientAlgoId",
+          "description": "Client algo order ID",
+          "required": false,
+          "exampleValue": "6B2I9XVcJpCjqPAJ4YoFX7"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > Query Current CM Open Algo Order (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Query CM Algo Order History (USER_DATA)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/allAlgoOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "algoId",
+          "description": "Only return orders >= this algoId",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "startTime",
+          "required": false,
+          "exampleValue": "1770130294138"
+        },
+        {
+          "name": "endTime",
+          "required": false,
+          "exampleValue": "1770736694138"
+        },
+        {
+          "name": "limit",
+          "description": "Default 500; max 1000",
+          "required": false,
+          "exampleValue": "500"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > Query CM Algo Order History (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Cancel All CM Algo Open Orders (TRADE)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "DELETE",
+      "path": "/papi/v1/cm/algo/allOpenOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "symbol",
+          "description": "Symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > Cancel All CM Algo Open Orders (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Query All Current CM Open Algo Orders (USER_DATA)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/openAlgoOrders",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoType",
+          "required": false,
+          "exampleValue": "CONDITIONAL"
+        },
+        {
+          "name": "symbol",
+          "required": false,
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "algoId",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > Query All Current CM Open Algo Orders (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "Cancel CM Algo Order (TRADE)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "DELETE",
+      "path": "/papi/v1/cm/algo/order",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoId",
+          "description": "Algo order ID",
+          "required": false,
+          "exampleValue": "2146760"
+        },
+        {
+          "name": "clientAlgoId",
+          "description": "Client algo order ID",
+          "required": false,
+          "exampleValue": "6B2I9XVcJpCjqPAJ4YoFX7"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > Cancel CM Algo Order (TRADE)"
+    },
+    {
+      "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",
+      "sourceFolder": [
+        "Trade"
+      ],
+      "name": "New CM Algo Order (TRADE)",
+      "product": "portfolio",
+      "hostKey": "papi",
+      "method": "POST",
+      "path": "/papi/v1/cm/algo/order",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "algoType",
+          "description": "Only support `CONDITIONAL`",
+          "required": true,
+          "defaultValue": "CONDITIONAL",
+          "exampleValue": "CONDITIONAL"
+        },
+        {
+          "name": "symbol",
+          "required": true,
+          "defaultValue": "BTCUSD_PERP",
+          "exampleValue": "BTCUSD_PERP"
+        },
+        {
+          "name": "side",
+          "required": true,
+          "defaultValue": "BUY",
+          "exampleValue": "BUY"
+        },
+        {
+          "name": "positionSide",
+          "description": "Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode",
+          "required": false,
+          "exampleValue": "BOTH"
+        },
+        {
+          "name": "type",
+          "description": "Conditional order type",
+          "required": true,
+          "defaultValue": "STOP",
+          "exampleValue": "STOP"
+        },
+        {
+          "name": "timeInForce",
+          "required": false,
+          "exampleValue": "IOC"
+        },
+        {
+          "name": "quantity",
+          "description": "Order quantity measured by contract number. Cannot be sent with `closePosition`=`true`(Close-All)",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "price",
+          "description": "Order price",
+          "required": false,
+          "exampleValue": "750.000"
+        },
+        {
+          "name": "triggerPrice",
+          "description": "Trigger price",
+          "required": false,
+          "exampleValue": "750.000"
+        },
+        {
+          "name": "workingType",
+          "description": "Trigger price type. Default `CONTRACT_PRICE`",
+          "required": false,
+          "exampleValue": "MARK_PRICE"
+        },
+        {
+          "name": "priceMatch",
+          "description": "Can't be passed together with `price`",
+          "required": false,
+          "exampleValue": "OPPONENT"
+        },
+        {
+          "name": "closePosition",
+          "description": "Close-All, used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`.",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "priceProtect",
+          "description": "Price protection. Default `false`",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "reduceOnly",
+          "description": "Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true`",
+          "required": false,
+          "exampleValue": "true"
+        },
+        {
+          "name": "activatePrice",
+          "description": "Used with `TRAILING_STOP_MARKET`, default as latest price",
+          "required": false,
+          "exampleValue": "700"
+        },
+        {
+          "name": "callbackRate",
+          "description": "Used with `TRAILING_STOP_MARKET`, min 0.1, max 20 (1 = 1%)",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "clientAlgoId",
+          "description": "Unique id among open orders. Auto-generated if not sent",
+          "required": false,
+          "exampleValue": "6B2I9XVcJpCjqPAJ4YoFX7"
+        },
+        {
+          "name": "newOrderRespType",
+          "required": false,
+          "exampleValue": "ACK"
+        },
+        {
+          "name": "selfTradePreventionMode",
+          "required": false,
+          "exampleValue": "NONE"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Portfolio Margin REST API → Trade > New CM Algo Order (TRADE)"
     },
     {
       "sourceCollection": "Binance Derivatives Trading Portfolio Margin API.json",

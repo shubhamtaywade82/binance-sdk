@@ -36,6 +36,66 @@
       "method": "GET",
       "path": "/sapi/v2/portfolio/retail/collateralRate",
       "reason": "Upstream addition (pin 8e32f5d, 2026-11-24): retail Portfolio Margin tiered collateral rates (MARKET_DATA), distinct from the signed `/sapi/v2/portfolio/collateralRate` (`portfolioPro.account.collateralRateV2`); queued for the PM-Pro REST additions wave (audit P2)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/dapi/v1/algoOpenOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/dapi/v1/algoOrder",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "POST",
+      "path": "/dapi/v1/algoOrder",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/dapi/v1/algoOrder",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/dapi/v1/allAlgoOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/dapi/v1/openAlgoOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/algoOrder",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/allAlgoOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/papi/v1/cm/algo/allOpenOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "GET",
+      "path": "/papi/v1/cm/algo/openAlgoOrders",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/papi/v1/cm/algo/order",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
+    },
+    {
+      "method": "POST",
+      "path": "/papi/v1/cm/algo/order",
+      "reason": "Upstream addition (pin 1b0102e, 2026-11-30): newly drifted Coin-M / Portfolio Margin algo order endpoint pending SDK resource implementation"
     }
   ],
   "collections": [
