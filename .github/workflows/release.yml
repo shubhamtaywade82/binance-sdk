@@ -21,10 +21,10 @@ jobs:
     steps:
       # Gate the EXACT release commit, not whatever main has become since the
       # tag was cut — the published artifact must be the tested artifact.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.release.tag_name || github.ref }}
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 'lts/*'
           cache: npm
