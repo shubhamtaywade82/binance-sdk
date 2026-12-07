@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "sourceUrl": "https://github.com/binance/binance-api-postman",
   "officialDocsUrl": "https://developers.binance.com/en/docs/sdks-tools/postman/collections",
-  "pinnedSha": "1b0102e8abc11135fe97ea4170a6ee39d4d77b29",
-  "pinnedAt": "2026-11-30",
-  "totalEndpoints": 729,
+  "pinnedSha": "2587ad5087f667448c966ba8b68c479961b64929",
+  "pinnedAt": "2026-12-03",
+  "totalEndpoints": 730,
   "totalCollections": 24,
   "endpoints": [
     {
@@ -17894,14 +17894,7 @@
       "method": "PUT",
       "path": "/sapi/v2/margin/listen-key",
       "auth": "apiKey",
-      "queryParams": [
-        {
-          "name": "listenKey",
-          "required": true,
-          "defaultValue": "listenKey_example",
-          "exampleValue": "listenKey_example"
-        }
-      ],
+      "queryParams": [],
       "bodyParams": [],
       "docRef": "Margin REST API → User Data Stream > Keepalive User Data Stream V2 (USER_STREAM)"
     },
@@ -20589,6 +20582,73 @@
       ],
       "bodyParams": [],
       "docRef": "Margin REST API → Account > Get Summary of Margin account (USER_DATA)"
+    },
+    {
+      "sourceCollection": "Binance Margin Trading API.json",
+      "sourceFolder": [
+        "Account"
+      ],
+      "name": "Query Cross Isolated Margin Capital Flow V2 (USER_DATA)",
+      "product": "margin",
+      "hostKey": "apiRoot",
+      "method": "GET",
+      "path": "/sapi/v2/margin/capital-flow",
+      "auth": "signed",
+      "queryParams": [
+        {
+          "name": "asset",
+          "required": false,
+          "exampleValue": "USDT"
+        },
+        {
+          "name": "symbol",
+          "description": "Mandatory for Isolated data",
+          "required": false,
+          "exampleValue": "BTCUSDT"
+        },
+        {
+          "name": "type",
+          "required": false,
+          "exampleValue": "TRANSFER"
+        },
+        {
+          "name": "startTime",
+          "required": false,
+          "exampleValue": "1623319461670"
+        },
+        {
+          "name": "endTime",
+          "required": false,
+          "exampleValue": "1641782889000"
+        },
+        {
+          "name": "fromId",
+          "required": false,
+          "exampleValue": "1"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "exampleValue": "500"
+        },
+        {
+          "name": "recvWindow",
+          "required": false,
+          "exampleValue": "5000"
+        },
+        {
+          "name": "timestamp",
+          "description": "UTC timestamp in ms",
+          "required": true
+        },
+        {
+          "name": "signature",
+          "description": "Signature",
+          "required": true
+        }
+      ],
+      "bodyParams": [],
+      "docRef": "Margin REST API → Account > Query Cross Isolated Margin Capital Flow V2 (USER_DATA)"
     },
     {
       "sourceCollection": "Binance Margin Trading API.json",
